@@ -1,0 +1,206 @@
+[
+  {
+    "domain": "Coverage Optimization",
+    "task_mode": "CONFIG_OPTIMIZATION",
+    "simulations_used": 1,
+    "runtime_seconds": 8.467,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.694,
+      "edge_tput_5th_mbps": 0.477,
+      "mean_sinr_db": 7.795,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.694,
+      "edge_tput_5th_mbps": 0.477,
+      "mean_sinr_db": 7.795,
+      "total_power_kw": 2.88
+    },
+    "utility_gain": 0.0,
+    "root_cause_category": null,
+    "culprit_cells": null,
+    "applied_hypothesis": null,
+    "history": [
+      "Iter 1 (H3_Coverage_Tilt_Correction_micro_p+0_t+1) -> Delta Median Tput: +0.07 Mbps, Delta 5th-Edge Tput: -0.07 Mbps, Delta Power: +0.00 kW."
+    ]
+  },
+  {
+    "domain": "Inter-Cell Interference",
+    "task_mode": "CONFIG_OPTIMIZATION",
+    "simulations_used": 1,
+    "runtime_seconds": 2.095,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.915,
+      "edge_tput_5th_mbps": 0.595,
+      "mean_sinr_db": 8.398,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.963,
+      "edge_tput_5th_mbps": 0.672,
+      "mean_sinr_db": 8.698,
+      "total_power_kw": 2.771
+    },
+    "utility_gain": 0.07701,
+    "root_cause_category": null,
+    "culprit_cells": null,
+    "applied_hypothesis": {
+      "hypothesis_id": "H2_Interference_Power_Backoff_micro_p-2_t+2",
+      "rationale": "Micro perturbation (-2.0dB, +2.0deg)",
+      "actions": [
+        {
+          "cell_id": "cell_4",
+          "tx_power_dbm": 42.0,
+          "electrical_tilt_deg": null,
+          "azimuth_deg": null,
+          "carrier_active": null
+        }
+      ],
+      "expected_impact": "Penurunan noise floor dan perbaikan SINR pada area perbatasan sel."
+    },
+    "history": [
+      "Iter 1 (H2_Interference_Power_Backoff_micro_p-2_t+2) -> Delta Median Tput: +0.05 Mbps, Delta 5th-Edge Tput: +0.08 Mbps, Delta Power: -0.11 kW."
+    ]
+  },
+  {
+    "domain": "Outage Impact Analysis",
+    "task_mode": "ANALYTICAL_DIAGNOSIS",
+    "simulations_used": 0,
+    "runtime_seconds": 2.048,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.891,
+      "edge_tput_5th_mbps": 0.556,
+      "mean_sinr_db": 8.728,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": null,
+    "utility_gain": 0.0,
+    "root_cause_category": "fault_diagnosis",
+    "culprit_cells": [
+      "cell_4"
+    ],
+    "applied_hypothesis": null,
+    "history": []
+  },
+  {
+    "domain": "Fault Diagnosis",
+    "task_mode": "ANALYTICAL_DIAGNOSIS",
+    "simulations_used": 0,
+    "runtime_seconds": 2.071,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.961,
+      "edge_tput_5th_mbps": 0.582,
+      "mean_sinr_db": 7.761,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": null,
+    "utility_gain": 0.0,
+    "root_cause_category": "fault_diagnosis",
+    "culprit_cells": [
+      "cell_5"
+    ],
+    "applied_hypothesis": null,
+    "history": []
+  },
+  {
+    "domain": "Energy Management",
+    "task_mode": "CONFIG_OPTIMIZATION",
+    "simulations_used": 2,
+    "runtime_seconds": 4.168,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.961,
+      "edge_tput_5th_mbps": 0.582,
+      "mean_sinr_db": 7.761,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.959,
+      "edge_tput_5th_mbps": 0.596,
+      "mean_sinr_db": 7.635,
+      "total_power_kw": 2.848
+    },
+    "utility_gain": 0.01194,
+    "root_cause_category": null,
+    "culprit_cells": null,
+    "applied_hypothesis": {
+      "hypothesis_id": "H3_Energy_Tilt_Compensated_micro_p+2_t-2",
+      "rationale": "Micro perturbation (+2.0dB, -2.0deg)",
+      "actions": [
+        {
+          "cell_id": "cell_2",
+          "tx_power_dbm": 46.0,
+          "electrical_tilt_deg": null,
+          "azimuth_deg": null,
+          "carrier_active": null
+        },
+        {
+          "cell_id": "cell_2",
+          "tx_power_dbm": null,
+          "electrical_tilt_deg": 3.0,
+          "azimuth_deg": null,
+          "carrier_active": null
+        }
+      ],
+      "expected_impact": "Efisiensi energi dengan kestabilan coverage tepi sel."
+    },
+    "history": [
+      "Iter 1 (H3_Energy_Tilt_Compensated_micro_p+3_t-3) -> Delta Median Tput: +0.01 Mbps, Delta 5th-Edge Tput: +0.00 Mbps, Delta Power: +0.00 kW.",
+      "Iter 2 (H3_Energy_Tilt_Compensated_micro_p+2_t-2) -> Delta Median Tput: -0.01 Mbps, Delta 5th-Edge Tput: +0.01 Mbps, Delta Power: -0.03 kW."
+    ]
+  },
+  {
+    "domain": "Radio Configuration",
+    "task_mode": "CONFIG_OPTIMIZATION",
+    "simulations_used": 1,
+    "runtime_seconds": 2.086,
+    "initial_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.732,
+      "edge_tput_5th_mbps": 0.531,
+      "mean_sinr_db": 8.464,
+      "total_power_kw": 2.88
+    },
+    "final_metrics": {
+      "coverage_ratio": 1.0,
+      "median_tput_mbps": 1.733,
+      "edge_tput_5th_mbps": 0.531,
+      "mean_sinr_db": 8.418,
+      "total_power_kw": 2.8
+    },
+    "utility_gain": 0.00402,
+    "root_cause_category": null,
+    "culprit_cells": null,
+    "applied_hypothesis": {
+      "hypothesis_id": "H3_Energy_Tilt_Compensated",
+      "rationale": "Menurunkan Tx Power 2 dBm dibarengi penurunan downtilt untuk menjaga jangkauan.",
+      "actions": [
+        {
+          "cell_id": "cell_5",
+          "tx_power_dbm": 44.0,
+          "electrical_tilt_deg": null,
+          "azimuth_deg": null,
+          "carrier_active": null
+        },
+        {
+          "cell_id": "cell_5",
+          "tx_power_dbm": null,
+          "electrical_tilt_deg": 5.0,
+          "azimuth_deg": null,
+          "carrier_active": null
+        }
+      ],
+      "expected_impact": "Efisiensi energi dengan kestabilan coverage tepi sel."
+    },
+    "history": [
+      "Iter 1 (H3_Energy_Tilt_Compensated) -> Delta Median Tput: +0.00 Mbps, Delta 5th-Edge Tput: +0.00 Mbps, Delta Power: -0.08 kW."
+    ]
+  }
+]
